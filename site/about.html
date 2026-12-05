@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D5A6C" />
+  <meta name="description" content="About Visit Wallet. I built this." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visit Wallet" />
+  <meta property="og:title" content="Visit Wallet" />
+  <meta property="og:description" content="The page you hand the doctor." />
+  <meta property="og:url" content="https://visit-wallet.com/about.html" />
+  <meta property="og:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <meta property="og:image:alt" content="Visit Wallet — The page you hand the doctor." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visit Wallet" />
+  <meta name="twitter:description" content="The page you hand the doctor." />
+  <meta name="twitter:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <title>About · Visit Wallet</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/app/styles.css" />
+</head>
+<body>
+  <main class="screen active">
+    <div class="pad privacy-page">
+      <a class='back' id='back-home' href='/app/'>← Home</a>
+      <div class="header">
+        <h1 style="font-size:1.4rem">About</h1>
+        <p>Visit Wallet</p>
+      </div>
+
+      <div class="mr-card">
+        <p class="privacy-body">
+          I built this. I&rsquo;m Maria Brandt, a former Florida licensed midwife and health insurance agent who now works in senior companion care.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <p class="privacy-body">
+          Too many people walk into medical visits with a grocery bag of papers — or nothing at all. Visit Wallet is the one page you can hand the doctor: who you are, what you take, and what is still unconfirmed.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 class="how-title">How this works</h2>
+        <ol class="how-list">
+          <li>Set up once.</li>
+          <li>Keep the Master Record current — medicines, problems, and what’s still unconfirmed.</li>
+          <li>After appointments, tap Add Visit.</li>
+          <li>At the clinic, open Show Doctor Packet.</li>
+          <li>Before you travel or switch to a new phone, tap Save a copy. If your phone is lost or broken, your records are still safe.</li>
+        </ol>
+      </div>
+
+      <div class="mr-card">
+        <p class="privacy-body">
+          This is not medical advice and not a medical record. You own what you type. You decide what to show.
+          We do not store your record. It only leaves this device when you send it out yourself: Save a copy, Share, or print.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 class="how-title">Free trial and unlock</h2>
+        <p class="privacy-body">
+          Visit Wallet is free for 7 days after you finish your first record.
+          After the free trial, your records stay yours. You can still open, show, and print them. To add or change anything, unlock with one payment.
+          Save a copy keeps working too.
+        </p>
+        <p class="privacy-body" style="margin-top:10px">
+          <span data-price-pitch>One payment, as many people as you need. No extra charge per person. Price: $14 through December 31, then $19, paid once. No monthly fees.</span>
+          A printable PDF is included free.
+        </p>
+        <p class="privacy-body" style="margin-top:10px" id="about-code-explain" hidden>
+          When you enter an unlock code, only that code is sent to Gumroad, our checkout company, to check it.
+          Your records never leave this device.
+        </p>
+        <div id="about-buy-wrap" hidden>
+          <a class="primary-btn" id="about-buy" href="#" target="_blank" rel="noopener">Buy Visit Wallet</a>
+          <p class="buy-help" id="about-buy-help">Opens checkout in a new tab. Your code arrives by email. Come back here and <span class="buy-help-tap">tap “I have a code”</span>.</p>
+        </div>
+        <p id="about-code-wrap" hidden><a class='privacy-link' href='/app/#unlock' id='about-code'>I have a code</a></p>
+      </div>
+
+      <div class="mr-card">
+        <p class="privacy-body">
+          Contact:
+          <a class="privacy-link" href="mailto:hello@visit-wallet.com">hello@visit-wallet.com</a>
+        </p>
+      </div>
+
+      <div class="footer-note">
+        Visit Wallet · Patient-controlled record<br />
+        A Good Day Sunshine Studio project<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </div>
+    </div>
+  </main>
+  <script src="/app/unlock.js"></script>
+  <script>
+    document.querySelectorAll('[data-price-pitch]').forEach(function (el) { el.textContent = VisitWalletAccess.pricePitch(); });
+    // "I have a code" and the "when you enter a code" note only show once unlocking actually works (Gumroad set up), like Welcome.
+    var ready = VisitWalletAccess.unlockAvailable();
+    document.getElementById('about-code-wrap').hidden = !ready;
+    document.getElementById('about-code-explain').hidden = !ready;
+    var canBuy = VisitWalletAccess.buyAvailable();
+    var buyWrap = document.getElementById('about-buy-wrap');
+    var buy = document.getElementById('about-buy');
+    if (buyWrap) buyWrap.hidden = !canBuy;
+    if (buy && canBuy) buy.href = VisitWalletAccess.CONFIG.BUY_URL;
+  </script>
+  <script>
+    // "Home" goes back to the app. If you came here from the welcome page, it goes back there instead.
+    (function () {
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.origin === location.origin && (r.pathname === '/' || r.pathname === '/index.html')) {
+          document.getElementById('back-home').setAttribute('href', '/');
+        }
+      } catch (e) { /* keep /app/ */ }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20e9c52db41b4e6bafade2a7c933db26"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

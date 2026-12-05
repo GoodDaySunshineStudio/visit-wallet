@@ -1,0 +1,118 @@
+/* Visit Wallet welcome page. Same fonts and blues as the app (app/styles.css).
+   Background: the soft buttery yellow from Nancy's explainer video, sampled from the
+   title frame (0:10) of Visit-Wallet-explainer-FINAL.mp4; the glow is that frame's top-left light. */
+:root {
+  --bg: #F8ECCD;
+  --glow: #F7E3A9;
+  --card-border: #E6D4A6;
+  --warm-line: #6B5E3C;
+  --text: #1F2933;
+  --primary: #3D5A6C;
+  --primary-dark: #2F4756;
+  --border: #D9D5CE;
+  --card: #FFFCF5;
+  --muted: #4B5563;
+  --open-bg: #EDE6DC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 70% 45% at 0% 0%, var(--glow) 0%, rgba(247, 227, 169, 0) 100%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: 12px; z-index: 10; transform: translateY(-400%);
+  background: var(--primary-dark); color: #fff; padding: 12px 16px; border-radius: 10px;
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { transform: none; }
+
+a, button, summary, video { outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible {
+  outline: 3px solid var(--primary-dark);
+}
+
+.top { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+.top-row { display: flex; align-items: center; gap: 12px; }
+.top-icon { width: 2.5rem; height: 2.5rem; border-radius: 10px; flex: none; }
+.top-name { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em; }
+
+.hero { padding: 26px 0 8px; }
+h1 {
+  font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.lead { font-size: 1.3125rem; line-height: 1.5; margin-bottom: 12px; }
+.price-short { color: var(--muted); font-size: 1.125rem; margin-bottom: 22px; }
+.welcome-back {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  border-radius: 14px; font: inherit; font-weight: 650; font-size: 1.3125rem;
+  padding: 20px 20px; min-height: 64px; cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: #fff; border: 2px solid var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-secondary { background: var(--card); color: var(--primary-dark); border: 2px solid var(--primary); margin-top: 14px; }
+.buy-note { color: var(--text); font-size: 1.125rem; margin-top: 14px; text-align: center; }
+.btn-bottom { margin-top: 22px; }
+
+.block {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+  padding: 22px 20px; margin-top: 26px;
+}
+h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; margin-bottom: 14px; }
+h2 .aside { font-weight: 500; color: var(--muted); font-size: 1.125rem; }
+
+.video { margin: 0; }
+.video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 12px; background: var(--bg); border: 1px solid var(--card-border);
+}
+.video figcaption { color: var(--muted); font-size: 1.0625rem; margin-top: 10px; }
+.words { margin-top: 14px; border-top: 1px solid var(--card-border); padding-top: 6px; }
+.words summary {
+  cursor: pointer; font-weight: 600; color: var(--primary-dark);
+  padding: 12px 0; min-height: 48px; text-decoration: underline; text-underline-offset: 3px;
+}
+.words-body p { margin-top: 10px; }
+
+.plain-list { list-style: none; }
+.plain-list a { color: var(--primary-dark); font-weight: 600; text-underline-offset: 3px; }
+.plain-list li { position: relative; padding-left: 30px; margin-top: 12px; }
+.plain-list li:first-child { margin-top: 0; }
+.plain-list li::before {
+  content: ""; position: absolute; left: 4px; top: 0.6em;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--primary);
+}
+
+.not-advice {
+  margin: 28px 0 8px; padding: 16px 18px; border-left: 4px solid var(--primary);
+  background: var(--card); border-radius: 0 12px 12px 0;
+}
+
+.foot {
+  margin-top: 28px; padding: 22px 0 calc(32px + env(safe-area-inset-bottom, 0px));
+  color: var(--muted); font-size: 1.0625rem; text-align: center; line-height: 1.6;
+}
+.foot p + p { margin-top: 10px; }
+.foot a { color: var(--primary-dark); text-underline-offset: 3px; display: inline-block; padding: 8px 2px; }
+.foot-links { overflow-wrap: anywhere; }
+
+@media (min-width: 760px) {
+  .hero { padding-top: 48px; }
+  h1 { font-size: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

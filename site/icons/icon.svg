@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Visit Wallet">
+  <rect width="1024" height="1024" fill="#3D5A6C"/>
+  <rect x="128" y="268" width="768" height="500" rx="96" fill="#F8F7F4"/>
+  <path fill="#2F4756" d="M128,268 h768 a96,96 0 0 1 96,96 v72 H32 v-72 a96,96 0 0 1 96,-96 Z"/>
+  <rect x="128" y="400" width="768" height="40" fill="#2F4756"/>
+  <g transform="translate(712,598) scale(1.5) translate(-736,-561)">
+    <path fill="#2F4756" d="M 736.00,638.68 C 722.56,601.72 648.64,570.92 648.64,530.88 C 648.64,497.00 699.04,484.68 736.00,527.80 C 772.96,484.68 823.36,497.00 823.36,530.88 C 823.36,570.92 749.44,601.72 736.00,638.68 Z"/>
+  </g>
+</svg>

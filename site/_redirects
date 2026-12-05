@@ -1,0 +1,7 @@
+# Visit Wallet: the app moved from / to /app/ (welcome page now at /).
+# Old links with the builder flags still open the app.
+# The "!" is needed because a real page exists at / (Netlify would skip the rule otherwise).
+/            demo=:demo     /app/?demo=:demo     302!
+/            reset=:reset   /app/?reset=:reset   302!
+/index.html  demo=:demo     /app/?demo=:demo     302!
+/index.html  reset=:reset   /app/?reset=:reset   302!

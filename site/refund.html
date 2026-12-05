@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D5A6C" />
+  <meta name="description" content="Visit Wallet refund policy: 60 days to change your mind, no reason needed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visit Wallet" />
+  <meta property="og:title" content="Visit Wallet" />
+  <meta property="og:description" content="The page you hand the doctor." />
+  <meta property="og:url" content="https://visit-wallet.com/refund" />
+  <meta property="og:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <meta property="og:image:alt" content="Visit Wallet — The page you hand the doctor." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visit Wallet" />
+  <meta name="twitter:description" content="The page you hand the doctor." />
+  <meta name="twitter:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <title>Refund Policy · Visit Wallet</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/app/styles.css" />
+</head>
+<body>
+  <main class="screen active">
+    <div class="pad privacy-page">
+      <a class='back' id='back-home' href='/app/'>← Home</a>
+      <div class="header">
+        <h1 style="font-size:1.4rem">Refund Policy</h1>
+        <p>Plain language · updated November 24, 2026</p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">You have 60 days to change your mind</h2>
+        <p class="privacy-body">
+          If Visit Wallet isn&rsquo;t right for you, ask for a refund within 60 days of buying it. You&rsquo;ll get your money back in full. You don&rsquo;t need to give a reason.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">How to ask</h2>
+        <ol class="how-list">
+          <li>Send an email to <a class="privacy-link" href="mailto:hello@visit-wallet.com">hello@visit-wallet.com</a>.</li>
+          <li>Include the email address you used to buy, or the last 4 letters and numbers of your unlock code.</li>
+          <li>We&rsquo;ll reply within a few business days and send the refund through Gumroad, our checkout company. It goes back the way you paid.</li>
+        </ol>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">What happens after a refund</h2>
+        <ul class="privacy-body" style="padding-left:1.2em">
+          <li>Your records are not touched. They stay on your phone or tablet, and you can still view them, print the Doctor Packet, and Save a copy.</li>
+          <li style="margin-top:8px">Phones and tablets you already unlocked stay unlocked.</li>
+          <li style="margin-top:8px">After a refund, your unlock code stops working, so it can&rsquo;t be used on any other phone or tablet.</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <p class="privacy-body">
+          Questions? Write to <a class="privacy-link" href="mailto:hello@visit-wallet.com">hello@visit-wallet.com</a>.
+        </p>
+      </div>
+
+      <div class="footer-note">
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    // "Home" goes back to the app. If you came here from the welcome page, it goes back there instead.
+    (function () {
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.origin === location.origin && (r.pathname === '/' || r.pathname === '/index.html')) {
+          document.getElementById('back-home').setAttribute('href', '/');
+        }
+      } catch (e) { /* keep /app/ */ }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20e9c52db41b4e6bafade2a7c933db26"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D5A6C" />
+  <meta name="description" content="Visit Wallet terms of use, in plain words. An organizer, not medical advice." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visit Wallet" />
+  <meta property="og:title" content="Visit Wallet" />
+  <meta property="og:description" content="The page you hand the doctor." />
+  <meta property="og:url" content="https://visit-wallet.com/terms" />
+  <meta property="og:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <meta property="og:image:alt" content="Visit Wallet — The page you hand the doctor." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visit Wallet" />
+  <meta name="twitter:description" content="The page you hand the doctor." />
+  <meta name="twitter:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <title>Terms of Use · Visit Wallet</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/app/styles.css" />
+</head>
+<body>
+  <main class="screen active">
+    <div class="pad privacy-page">
+      <a class='back' id='back-home' href='/app/'>← Home</a>
+      <div class="header">
+        <h1 style="font-size:1.4rem">Terms of Use</h1>
+        <p>Plain language · updated November 24, 2026</p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">What Visit Wallet is</h2>
+        <p class="privacy-body">
+          Visit Wallet helps you keep medical information in one place: medicines, allergies, insurance, doctor visits, and a Doctor Packet you can show, print, or share.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">An organizer, not medical advice</h2>
+        <p class="privacy-body">
+          Visit Wallet doesn&rsquo;t diagnose, treat, or tell you what to do about your health. Always follow your doctor, nurse, or pharmacist. In an emergency, call 911.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">One payment, as many people as you need</h2>
+        <p class="privacy-body">
+          Use it for yourself or someone you care for, like a parent, child, friend, or client. Each person gets their own separate record, so nothing gets mixed up.
+          One payment, as many people as you need. No extra charge per person. It works on your own phones and tablets.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Your information stays on your device</h2>
+        <p class="privacy-body">
+          We don&rsquo;t keep your records and can&rsquo;t see them. That also means we can&rsquo;t get them back for you. If a phone is lost, broken, or erased, the records on it are gone. Please use <strong>Save a copy</strong> often and keep the file somewhere safe. Saving copies is your responsibility.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">No promises beyond what&rsquo;s here</h2>
+        <p class="privacy-body">
+          We work hard to make Visit Wallet helpful and reliable. But it comes &ldquo;as is.&rdquo; We can&rsquo;t promise it will always work perfectly, never have a mistake, or fit every need. Please check important details yourself before you rely on them.
+        </p>
+        <p class="privacy-body" style="margin-top:10px">
+          If something doesn&rsquo;t seem right, or you have a concern, please email <a class="privacy-link" href="mailto:hello@visit-wallet.com">hello@visit-wallet.com</a>. We&rsquo;re happy to help.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Refunds</h2>
+        <p class="privacy-body">
+          You can get a refund within 60 days of buying. See the <a class="privacy-link" href="/refund">refund policy</a>.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Changes</h2>
+        <p class="privacy-body">
+          If these terms change, we&rsquo;ll update this page and the date at the top.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <p class="privacy-body">
+          Questions? <a class="privacy-link" href="mailto:hello@visit-wallet.com">hello@visit-wallet.com</a>
+        </p>
+      </div>
+
+      <div class="footer-note">
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    // "Home" goes back to the app. If you came here from the welcome page, it goes back there instead.
+    (function () {
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.origin === location.origin && (r.pathname === '/' || r.pathname === '/index.html')) {
+          document.getElementById('back-home').setAttribute('href', '/');
+        }
+      } catch (e) { /* keep /app/ */ }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20e9c52db41b4e6bafade2a7c933db26"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

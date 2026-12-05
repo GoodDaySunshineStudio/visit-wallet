@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D5A6C" />
+  <meta name="description" content="Visit Wallet privacy policy. Your record stays on your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visit Wallet" />
+  <meta property="og:title" content="Visit Wallet" />
+  <meta property="og:description" content="The page you hand the doctor." />
+  <meta property="og:url" content="https://visit-wallet.com/privacy.html" />
+  <meta property="og:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <meta property="og:image:alt" content="Visit Wallet — The page you hand the doctor." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visit Wallet" />
+  <meta name="twitter:description" content="The page you hand the doctor." />
+  <meta name="twitter:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <title>Privacy Policy · Visit Wallet</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/app/styles.css" />
+</head>
+<body>
+  <main class="screen active">
+    <div class="pad privacy-page">
+      <a class='back' id='back-home' href='/app/'>← Home</a>
+      <div class="header">
+        <h1 style="font-size:1.4rem">Privacy Policy</h1>
+        <p>Plain language · updated October 23, 2026</p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Your record stays on your device</h2>
+        <p class="privacy-body">
+          Visit Wallet keeps your information in this browser on this phone or computer.
+          We do not store your record. Your record never leaves this device unless you send it out yourself: when you save a copy
+          (Save a copy), share the Doctor Packet (Share), or show or print it for a clinician.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Counting visits</h2>
+        <p class="privacy-body">
+          We count page visits with Cloudflare Web Analytics so we know how many people use Visit Wallet.
+          It uses no cookies and does not track you from site to site.
+          It never sees your record — what you type stays on your device.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Checking an unlock code</h2>
+        <p class="privacy-body">
+          When you enter an unlock code, Visit Wallet sends only that code to Gumroad, our checkout company,
+          to check that it is real. Your records never leave this device. Like any website visit, Gumroad can see
+          your internet address (IP address) when the code is checked. This happens once per phone or tablet.
+          After that, nothing is sent.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">We don’t sell your information</h2>
+        <p class="privacy-body">
+          We do not sell your health information. You decide what to share with a clinician
+          (for example by showing the Doctor Packet on screen or printing a copy).
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Backup copies are yours</h2>
+        <p class="privacy-body">
+          Phone and computer do not sync. <strong>Save a copy</strong> makes a file you can put in Drive,
+          a USB, or email to yourself. On the other device, tap <strong>Bring a copy back</strong> and choose that file.
+          That file stays under your control. Visit Wallet does not log into Drive or cloud accounts for you.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Not medical advice</h2>
+        <p class="privacy-body">
+          Visit Wallet is a patient-controlled handoff tool. It is not a medical provider
+          and does not give medical advice. Always check important decisions with your clinicians.
+        </p>
+      </div>
+
+      <div class="mr-card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">Possible future options</h2>
+        <p class="privacy-body">
+          This version has no cloud sync. If optional extras are offered later, they would be opt-in.
+          This page does not promise those features.
+        </p>
+      </div>
+
+      <div class="mr-card" id="privacy-contact">
+        <p class="privacy-body">
+          Questions?
+          <a class="privacy-link" href="mailto:hello@visit-wallet.com">hello@visit-wallet.com</a>
+        </p>
+      </div>
+
+      <div class="footer-note">
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    // "Home" goes back to the app. If you came here from the welcome page, it goes back there instead.
+    (function () {
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.origin === location.origin && (r.pathname === '/' || r.pathname === '/index.html')) {
+          document.getElementById('back-home').setAttribute('href', '/');
+        }
+      } catch (e) { /* keep /app/ */ }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20e9c52db41b4e6bafade2a7c933db26"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

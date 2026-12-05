@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // People who open Visit Wallet from their own Home Screen icon go straight to the app.
+    // Old links with ?demo=1, ?reset=1, or #unlock also go to the app, as they did before the move.
+    // A plain link to visit-wallet.com always shows this welcome page, even inside another
+    // Home Screen web app, unless this really is Visit Wallet's own icon: old icons open /index.html,
+    // and Visit Wallet's own icon storage already has Visit Wallet saved on it. (This only reads.)
+    // ?welcome=1 also stays on this page, so a Studio (or other) link can open the homepage
+    // even on a phone that already has Visit Wallet saved.
+    (function () {
+      try {
+        if (/[?&]welcome=1\b/.test(location.search)) return;
+        var standalone = window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        var usedHere = false;
+        try {
+          usedHere = !!(localStorage.getItem('visit-wallet.v2') || localStorage.getItem('visit-wallet.v1') ||
+            localStorage.getItem('visit-wallet.access'));
+        } catch (e2) { /* storage blocked: treat as not used here */ }
+        var ownIcon = standalone && (location.pathname === '/index.html' || usedHere);
+        var flag = /[?&](demo|reset)=/.test(location.search) || location.hash === '#unlock';
+        if (ownIcon || flag) {
+          document.documentElement.style.visibility = 'hidden';
+          location.replace('/app/' + location.search + location.hash);
+        }
+      } catch (e) { /* stay on the welcome page */ }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F8ECCD" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Visit Wallet" />
+  <meta name="description" content="Visit Wallet keeps medicines, allergies, and visits in one calm place, and gives you one tidy page to hand the doctor. Free for 7 days. Not medical advice." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visit Wallet" />
+  <meta property="og:title" content="Visit Wallet" />
+  <meta property="og:description" content="The page you hand the doctor." />
+  <meta property="og:url" content="https://visit-wallet.com/" />
+  <meta property="og:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <meta property="og:image:alt" content="Visit Wallet — The page you hand the doctor." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visit Wallet" />
+  <meta name="twitter:description" content="The page you hand the doctor." />
+  <meta name="twitter:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <title>Visit Wallet · The page you hand the doctor</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/landing.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <img class="top-icon" src="/icons/icon.svg" alt="" width="40" height="40" />
+      <span class="top-name">Visit Wallet</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline">The page you hand the doctor.</h1>
+      <p class="lead">
+        Visit Wallet keeps medicines, allergies, and visits in one calm place.
+        At your appointment, you show one tidy page.
+      </p>
+      <p class="price-short">Free for 7 days. Then one payment, never monthly.</p>
+
+      <p class="welcome-back" id="welcome-back" hidden>
+        Welcome back. Your records are saved on this device.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" id="try-btn" href="/app/">Try it free</a>
+        <p class="buy-note" id="buy-note">Buying opens soon. You can start the free trial today.</p>
+        <a class="btn btn-secondary" id="buy-live" href="#" target="_blank" rel="noopener" hidden>Buy</a>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="video-title">
+      <h2 id="video-title">See how it works <span class="aside">(1 minute)</span></h2>
+      <figure class="video">
+        <video controls playsinline preload="metadata" width="1280" height="720"
+               poster="/media/visit-wallet-explainer-poster.jpg"
+               aria-label="Visit Wallet video, about one minute, with a spoken voice">
+          <source src="/media/visit-wallet-explainer.mp4" type="video/mp4" />
+          <p>This video will not play here. <a href="/media/visit-wallet-explainer.mp4">Open the Visit Wallet video</a>.</p>
+        </video>
+        <figcaption>Tap play to start. The spoken words also appear on screen.</figcaption>
+      </figure>
+      <details class="words">
+        <summary>Read the words from the video</summary>
+        <div class="words-body">
+          <p>Ever sat in the doctor&rsquo;s office, trying to remember every medicine, every date, every &ldquo;we&rsquo;ll call you back&rdquo;?</p>
+          <p>Visit Wallet keeps it all in one calm place.</p>
+          <p>Set it up once. Just choose who it&rsquo;s for: yourself, or someone you&rsquo;re helping, like a parent or loved one.</p>
+          <p>Then keep your Master Record up to date, one thing at a time, at your own pace.</p>
+          <p>At your appointment, it all comes together on one tidy page you can hand the doctor, including the things still waiting, so nothing slips through the cracks.</p>
+          <p>It stays on your own device. There&rsquo;s no account and no sign-up. Before a trip or before you switch phones, just save a copy.</p>
+          <p>Visit Wallet: the page you hand the doctor. Find it at visit-wallet.com.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="block" aria-labelledby="what-title">
+      <h2 id="what-title">What it does</h2>
+      <ul class="plain-list">
+        <li>Set it up once, for yourself or someone you care for, like a parent, child, friend, or client.</li>
+        <li>Each person gets their own separate record, so nothing gets mixed up.</li>
+        <li>Keep one Master Record: medicines, allergies, health problems, and visits.</li>
+        <li>At the appointment, show the Doctor Packet. You can also share it or print it.</li>
+        <li>Your record stays on your own phone or computer. No account and no sign-up.</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="price-title">
+      <h2 id="price-title">Price</h2>
+      <ul class="plain-list">
+        <li><strong>Free for 7 days</strong>, starting when you finish your first record.</li>
+        <li>Then <strong>one payment</strong>, never monthly: <strong>$14 through December 31</strong>, then $19.</li>
+        <li>One payment, as many people as you need. No extra charge per person.</li>
+        <li>Bonus: a printable PDF is included free.</li>
+        <li><a href="/refund">60-day refund</a>, no questions asked.</li>
+        <li>After the free trial, your records stay yours. You can still open, show, and print them. To add or change anything, unlock with one payment.</li>
+      </ul>
+      <a class="btn btn-primary btn-bottom" id="try-btn-2" href="/app/">Try it free</a>
+    </section>
+
+    <p class="not-advice">
+      Visit Wallet helps you keep track of what you and your doctors say.
+      <strong>This is not medical advice.</strong>
+    </p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>
+        Visit Wallet · Patient-controlled record<br />
+        A Good Day Sunshine Studio project<br />
+        This is not medical advice
+      </p>
+      <p>Made by Maria Brandt</p>
+      <p class="foot-links">
+        <a href="/about">About</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacy">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terms">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/refund">Refunds</a>
+      </p>
+      <p class="foot-links"><a href="mailto:hello@visit-wallet.com">Email hello@visit-wallet.com</a></p>
+    </div>
+  </footer>
+
+  <script src="/app/unlock.js"></script>
+  <script>
+    (function () {
+      // Someone who already uses Visit Wallet on this device sees "Open my Visit Wallet".
+      // This only reads. The welcome page never changes or saves records.
+      try {
+        var hasRecord = false;
+        var raw = localStorage.getItem('visit-wallet.v2');
+        if (raw) {
+          var r = JSON.parse(raw);
+          var ws = (r && r.wallets) || {};
+          Object.keys(ws).forEach(function (id) {
+            if (id !== 'demo-maggie' && ws[id] && ws[id].setupComplete) hasRecord = true;
+          });
+        }
+        if (!hasRecord) {
+          var old = JSON.parse(localStorage.getItem('visit-wallet.v1') || 'null');
+          if (old && old.setupComplete) hasRecord = true;
+        }
+        if (hasRecord) {
+          document.getElementById('try-btn').textContent = 'Open my Visit Wallet';
+          document.getElementById('try-btn-2').textContent = 'Open my Visit Wallet';
+          document.getElementById('welcome-back').hidden = false;
+        }
+      } catch (e) { /* show the usual buttons */ }
+
+      // Until then it's a plain sentence. Once Maria pastes the checkout link (BUY_URL) into app/unlock.js,
+      // a real Buy button appears under Try it free by itself. Nothing on this page needs editing.
+      var note = document.getElementById('buy-note');
+      if (window.VisitWalletAccess && VisitWalletAccess.buyAvailable()) {
+        var live = document.getElementById('buy-live');
+        live.href = VisitWalletAccess.CONFIG.BUY_URL;
+        live.hidden = false;
+        note.parentNode.insertBefore(live, note); // Buy button first, then its short note
+        note.textContent = 'Opens checkout in a new tab. Your unlock code arrives by email.';
+      }
+    })();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      // Same single service worker as the app. Keeps the app ready to open offline.
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function (reg) {
+        // Ask for the newest version now, so an old saved copy never lingers.
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () { /* optional */ });
+    }
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20e9c52db41b4e6bafade2a7c933db26"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

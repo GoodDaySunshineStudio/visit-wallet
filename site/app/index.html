@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D5A6C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Visit Wallet" />
+  <meta name="description" content="The page you hand the doctor. Patient-controlled record. Not medical advice." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visit Wallet" />
+  <meta property="og:title" content="Visit Wallet" />
+  <meta property="og:description" content="The page you hand the doctor." />
+  <meta property="og:url" content="https://visit-wallet.com/app/" />
+  <meta property="og:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <meta property="og:image:alt" content="Visit Wallet — The page you hand the doctor." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visit Wallet" />
+  <meta name="twitter:description" content="The page you hand the doctor." />
+  <meta name="twitter:image" content="https://visit-wallet.com/icons/og-card.png?v=3" />
+  <title>Visit Wallet</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <div id="home" class="screen">
+    <div class="pad">
+      <div class="header">
+        <h1 id="home-name">Patient</h1>
+        <p>Visit Wallet</p>
+      </div>
+      <div id="storage-banner" class="storage-banner" hidden>
+        This browser could not save the wallet on this device. Your packet will not be here if you close this page.
+      </div>
+      <div class="example-banner" hidden>
+        <p><strong>This is a sample, not your record.</strong></p>
+        <div class="example-banner-actions">
+          <button class="secondary-btn" type="button" onclick="exitExample()">Exit example</button>
+          <button class="primary-btn" type="button" onclick="startMyRecord()">Start my record</button>
+        </div>
+      </div>
+      <div class="record-open" id="record-open">
+        <p class="record-open-line">Record open: <strong id="record-open-name"></strong></p>
+        <button class="record-open-switch" id="record-open-btn" type="button" onclick="homePersonButton()">Switch</button>
+      </div>
+      <p class="access-line" id="access-line" hidden></p>
+      <button class="primary-btn" type="button" onclick="show('packet')">Show Doctor Packet</button>
+      <button class="secondary-btn" type="button" onclick="openAddVisit()">Add Visit</button>
+      <button class="secondary-btn" type="button" onclick="show('master')">Master Record</button>
+      <div class="home-bottom">
+        <div class="home-backup" id="home-backup">
+          <div class="home-backup-row">
+            <button class="quiet-btn" type="button" onclick="downloadRecord()">Save a copy</button>
+            <button class="quiet-btn" type="button" onclick="pickImportFile()">Bring a copy back</button>
+          </div>
+          <input id="import-file" type="file" accept=".json,application/json" hidden onchange="onImportFileChange(event)" />
+          <p class="backup-help">
+            Phone and computer do not sync. <strong>Save a copy</strong> makes a file you can put in Drive, a USB, or email to yourself. On the other device, tap <strong>Bring a copy back</strong> and choose that file. We do not store your record. It only leaves this device when you send it out yourself: Save a copy, Share, or print.
+          </p>
+          <p class="start-over-wrap">
+            <button type="button" class="start-over-link" onclick="confirmStartOver()">Start over</button>
+          </p>
+        </div>
+        <div class="footer-note">
+          Visit Wallet · Patient-controlled record<br />
+          This is not medical advice<br />
+          <a class='privacy-link' href='/about'>About</a>
+          ·
+          <a class='privacy-link' href='/privacy'>Privacy</a>
+          ·
+          <a class='privacy-link' href='/terms'>Terms</a>
+          ·
+          <a class='privacy-link' href='/refund'>Refunds</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCTOR PACKET -->
+  <div id="packet" class="screen">
+    <div class="packet-wrap">
+      <button class="back" type="button" onclick="show('home')">← Home</button>
+      <div class="example-banner" hidden>
+        <p><strong>This is a sample, not your record.</strong></p>
+        <div class="example-banner-actions">
+          <button class="secondary-btn" type="button" onclick="exitExample()">Exit example</button>
+          <button class="primary-btn" type="button" onclick="startMyRecord()">Start my record</button>
+        </div>
+      </div>
+      <div class="packet">
+        <div class="packet-header">
+          <h2>Give this page to the doctor.</h2>
+          <div class="subtitle">Patient-controlled record · For appointment use</div>
+        </div>
+        <div class="section">
+          <div class="section-title">Patient</div>
+          <div class="patient-line" id="pkt-name">Patient</div>
+          <div class="patient-meta" id="pkt-meta"></div>
+          <div class="patient-meta" id="pkt-prepared"></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Insurance</div>
+          <div id="pkt-insurance">None listed</div>
+        </div>
+        <div class="section">
+          <div class="section-title">Pharmacy</div>
+          <div id="pkt-pharmacy">None listed</div>
+        </div>
+        <div class="section">
+          <div class="section-title">Allergies</div>
+          <div id="pkt-allergies">None listed</div>
+        </div>
+        <div class="section">
+          <div class="section-title">Current Medicines</div>
+          <ul id="pkt-meds">
+            <li>None listed</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Active Problems</div>
+          <ul id="pkt-problems">
+            <li>None listed</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Past / resolved conditions</div>
+          <ul id="pkt-past">
+            <li>None listed</li>
+          </ul>
+        </div>
+        <div class="open-items">
+          <div class="section-title">Things still waiting.</div>
+          <ul id="open-list">
+            <li>None listed</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Recent Key Labs</div>
+          <ul id="pkt-labs">
+            <li>None listed</li>
+          </ul>
+        </div>
+        <div class="section" id="pkt-shot-wrap" hidden>
+          <div class="section-title">Shots</div>
+          <p class="pkt-shot" id="pkt-shot"></p>
+        </div>
+        <div class="section">
+          <div class="section-title">Recent Imaging</div>
+          <ul id="pkt-imaging">
+            <li>None listed</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Recent Relevant Visits</div>
+          <ul id="visits-list">
+            <li>None listed</li>
+          </ul>
+          <div class="patient-meta" id="pkt-files" style="margin-top:8px"></div>
+          <div class="patient-meta" id="pkt-next" style="margin-top:8px"></div>
+        </div>
+        <div class="prepared" id="pkt-prepared-by">
+          Source documents available on request
+        </div>
+      </div>
+      <div class="footer-note packet-footer">
+        This is not medical advice · <a class='privacy-link' href='/about'>About</a> · <a class='privacy-link' href='/privacy'>Privacy</a>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="sharePacket()">Share</button>
+      <button class="btn-secondary" type="button" onclick="savePacketPdf()">PDF</button>
+      <button class="btn-primary" type="button" onclick="openQR()">Show QR</button>
+    </div>
+  </div>
+
+  <!-- MASTER RECORD -->
+  <div id="master" class="screen">
+    <div class="pad">
+      <button class="back" type="button" onclick="show('home')">← Home</button>
+      <div class="example-banner" hidden>
+        <p><strong>This is a sample, not your record.</strong></p>
+        <div class="example-banner-actions">
+          <button class="secondary-btn" type="button" onclick="exitExample()">Exit example</button>
+          <button class="primary-btn" type="button" onclick="startMyRecord()">Start my record</button>
+        </div>
+      </div>
+      <div class="header">
+        <h2>Master Record</h2>
+        <p>Living record · updates feed the Doctor Packet</p>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Patient</h3>
+          <button class="edit-link" type="button" onclick="openPatientEdit()">Edit</button>
+        </div>
+        <div id="mr-name-line"><strong>Patient</strong></div>
+        <div class="patient-meta" id="mr-dob"></div>
+        <div class="patient-meta" id="mr-address"></div>
+        <div class="patient-meta" id="mr-phone"></div>
+        <div class="patient-meta" id="mr-ec"></div>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Insurance</h3>
+          <button class="edit-link" type="button" onclick="openInsuranceEdit()">Edit</button>
+        </div>
+        <div id="mr-insurance">None listed</div>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Pharmacy</h3>
+          <button class="edit-link" type="button" onclick="openPharmacyEdit()">Edit</button>
+        </div>
+        <div id="mr-pharmacy">None listed</div>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Allergies</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('allergies')">Edit</button>
+        </div>
+        <div id="mr-allergies">None listed</div>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Current Medicines</h3>
+          <button class="edit-link" type="button" onclick="openMeds('master')">Edit</button>
+        </div>
+        <ul id="mr-meds">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Active Problems</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('problems')">Edit</button>
+        </div>
+        <ul id="mr-problems">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Past / resolved conditions</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('pastConditions')">Edit</button>
+        </div>
+        <ul id="mr-past">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card open-card">
+        <div class="mr-card-head">
+          <h3>Things still waiting.</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('openItems')">Edit</button>
+        </div>
+        <ul id="mr-open-list">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Key Specialists & Procedures</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('specialists')">Edit</button>
+        </div>
+        <ul id="mr-specialists">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Recent Key Labs</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('labs')">Edit</button>
+        </div>
+        <ul id="mr-labs">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card" id="mr-shots-card">
+        <div class="mr-card-head">
+          <h3>Shots</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('shots')">Edit</button>
+        </div>
+        <ul id="mr-shots">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Imaging / Scans</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('imaging')">Edit</button>
+        </div>
+        <ul id="mr-imaging">
+          <li>None listed</li>
+        </ul>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Recent Visits</h3>
+          <button class="edit-link" type="button" onclick="openListEdit('visits')">Edit</button>
+        </div>
+        <ul id="mr-visits">
+          <li>None listed</li>
+        </ul>
+        <div class="patient-meta" id="mr-next" style="margin-top:10px"></div>
+      </div>
+
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <h3>Photos &amp; Files</h3>
+        </div>
+        <div id="mr-files" class="files-grid">
+          <div class="patient-meta">None on this device yet</div>
+        </div>
+      </div>
+
+
+      <p class="footer-note" id="mr-updated" style="margin-top:24px"></p>
+      <div class="footer-note" style="margin-top:12px">
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD VISIT -->
+  <div id="add" class="screen">
+    <div class="pad pad-bottom pad-bottom-tall">
+      <button class="back" type="button" onclick="cancelAddVisit()">← Home</button>
+      <div class="header">
+        <h2>Add Visit</h2>
+        <p>Capture what happened after the appointment</p>
+      </div>
+      <div class="field">
+        <label for="v-date">Date of visit</label>
+        <input id="v-date" type="date" />
+      </div>
+      <div class="field">
+        <label for="v-provider">Provider / Facility</label>
+        <input id="v-provider" type="text" placeholder="e.g. Dr. Ruiz, Melbourne Primary Care" />
+      </div>
+      <div class="field">
+        <label for="v-specialty">Specialty <span class="hint">(optional)</span></label>
+        <input id="v-specialty" type="text" placeholder="e.g. Primary care, Urology" />
+      </div>
+      <div class="field">
+        <label for="v-changed">What we discussed and decided</label>
+        <textarea id="v-changed" placeholder="e.g. Continue current meds; order labs; follow up in 3 months"></textarea>
+      </div>
+      <div class="field">
+        <label for="v-open">Still waiting</label>
+        <textarea id="v-open" placeholder="e.g. Urology referral – waiting on results"></textarea>
+      </div>
+      <div class="row-2 row-2-phone">
+        <div class="field">
+          <label for="v-next-date">Next appointment <span class="hint">(optional)</span></label>
+          <input id="v-next-date" type="date" />
+        </div>
+        <div class="field">
+          <label for="v-next-who">With</label>
+          <input id="v-next-who" type="text" placeholder="Provider" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Attachments</label>
+        <input id="v-file" type="file" accept="image/*,application/pdf,text/plain,.pdf,.txt,.doc,.docx" hidden onchange="onVisitFileChange(event)" />
+        <button class="attach-btn" type="button" onclick="pickVisitFile()">+ Photo or file</button>
+        <div id="v-file-info" class="file-picked" hidden>
+          <span id="v-file-name"></span>
+          <button class="clear-btn" type="button" onclick="clearVisitFile()">Clear</button>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="cancelAddVisit()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="saveVisit()">Save Visit</button>
+    </div>
+  </div>
+
+  <!-- AFTER SAVE PROMPTS -->
+  <div id="prompts" class="screen">
+    <div class="pad">
+      <div class="success-banner">Visit saved. Review these updates:</div>
+      <div class="prompt-card" id="prompt-open" style="display:none">
+        <h3>Add to Open Items?</h3>
+        <p id="prompt-open-text"></p>
+        <div class="prompt-actions">
+          <button class="btn-secondary" type="button" onclick="skipPrompt('open')">Skip</button>
+          <button class="btn-primary" type="button" onclick="acceptOpen()">Add</button>
+        </div>
+      </div>
+      <div class="prompt-card" id="prompt-visit">
+        <h3>Add to Recent Visits?</h3>
+        <p id="prompt-visit-text"></p>
+        <div class="prompt-actions">
+          <button class="btn-secondary" type="button" onclick="finishSave()">Skip</button>
+          <button class="btn-primary" type="button" onclick="acceptVisit()">Add</button>
+        </div>
+      </div>
+      <button class="secondary-btn" type="button" onclick="finishSave()" style="margin-top: 8px">Done — go to Home</button>
+    </div>
+  </div>
+
+
+  <!-- SWITCH PERSON -->
+  <div id="switch" class="screen">
+    <div class="pad">
+      <button class="back" type="button" onclick="show('home')">← Home</button>
+      <div class="header">
+        <h2>Whose record?</h2>
+        <p>People on this device</p>
+      </div>
+      <div id="switch-list"></div>
+      <button class="secondary-btn" type="button" onclick="addPersonFlow()">Add a person</button>
+      <p class="backup-help">Each person has their own record on this device. Adding a person does not change anyone else.</p>
+      <p class="footer-note" style="margin-top:28px">
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice
+      </p>
+    </div>
+  </div>
+
+  <!-- START OVER (several people) -->
+  <div id="start-over" class="screen">
+    <div class="pad">
+      <button class="back" type="button" onclick="show('home')">← Home</button>
+      <div class="header">
+        <h2>Start over</h2>
+        <p>Which record do you want to erase?</p>
+      </div>
+      <div id="start-over-list"></div>
+      <button class="choice choice-erase-all" type="button" onclick="eraseEveryone()">
+        Erase everyone on this device
+        <small>Every person’s record here is erased</small>
+      </button>
+      <button class="secondary-btn" type="button" onclick="show('home')">Cancel — keep everything</button>
+      <p class="backup-help">Tip: tap <strong>Save a copy</strong> first if you might want a record back later.</p>
+    </div>
+  </div>
+
+  <!-- TRIAL ENDED (records stay readable) -->
+  <div id="trial-ended" class="screen">
+    <div class="pad">
+      <button class="back" type="button" onclick="leaveAccessScreen()">← Back</button>
+      <div class="header">
+        <h2>Your free trial has ended</h2>
+        <p>Visit Wallet</p>
+      </div>
+      <div class="mr-card access-card">
+        <p class="privacy-body"><strong>Your 7-day free trial has ended. Your records stay yours.</strong></p>
+        <p class="privacy-body">You can still open every record, switch people, show, print or share the Doctor Packet, and Save a copy.</p>
+        <p class="privacy-body te-offer" hidden>To add or change anything, unlock with one payment.</p>
+        <p class="privacy-body access-price te-offer" data-price-pitch hidden>One payment, as many people as you need. No extra charge per person. Price: $14 through December 31, then $19, paid once. No monthly fees.</p>
+        <p class="privacy-body te-offer" hidden>A printable PDF is included free.</p>
+        <p class="privacy-body" id="te-paused">Adding and editing are paused for now. Nothing is lost, and there is nothing you need to do.</p>
+      </div>
+      <div id="te-buy-wrap" hidden>
+        <a class="primary-btn" id="te-buy" href="#" target="_blank" rel="noopener">Buy Visit Wallet</a>
+        <p class="buy-help" id="te-buy-help">Opens checkout in a new tab. Your code arrives by email. Come back here and <span class="buy-help-tap">tap “I have a code”</span>.</p>
+      </div>
+      <button class="primary-btn" type="button" id="te-code" onclick="openUnlock()" hidden>I have a code</button>
+      <button class="primary-btn" type="button" id="te-back" onclick="leaveAccessScreen()">Back to my records</button>
+    </div>
+  </div>
+
+  <!-- UNLOCK -->
+  <div id="unlock" class="screen">
+    <div class="pad">
+      <button class="back" type="button" onclick="leaveAccessScreen()">← Back</button>
+      <div class="header">
+        <h2>Unlock Visit Wallet</h2>
+        <p id="unlock-status">Visit Wallet</p>
+      </div>
+      <div class="mr-card access-card" id="unlock-founding" hidden>
+        <p class="privacy-body"><strong>You’re a founding user.</strong></p>
+        <p class="privacy-body">You were here before Visit Wallet had a price, so it stays free for you, for life. Thank you for being here early.</p>
+      </div>
+      <div class="mr-card access-card" id="unlock-done" hidden>
+        <p class="privacy-body"><strong>Unlocked on this device. Thank you!</strong></p>
+        <p class="privacy-body" id="unlock-done-code"></p>
+        <p class="privacy-body">It keeps working without the internet. On a new phone or tablet, enter the same code from your receipt email.</p>
+      </div>
+      <div id="unlock-offer">
+        <div class="mr-card access-card">
+          <p class="privacy-body access-price" data-price-pitch>One payment, as many people as you need. No extra charge per person. Price: $14 through December 31, then $19, paid once. No monthly fees.</p>
+          <p class="privacy-body">It works on your own phones and tablets.</p>
+          <p class="privacy-body">A printable PDF is included free.</p>
+        </div>
+        <div class="mr-card access-card access-notice" id="unlock-not-ready" hidden>
+          <p class="privacy-body"><strong>Unlocking isn’t available yet.</strong></p>
+          <p class="privacy-body">It will open soon. Your free trial and your records are not affected.</p>
+        </div>
+        <div id="unlock-form">
+          <div class="field">
+            <label for="unlock-code">Unlock code <span class="hint">(from your receipt email)</span></label>
+            <input id="unlock-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 1A2B3C4D-…" />
+          </div>
+          <p class="plain-help" id="unlock-net-help">This needs the internet once. After that, Visit Wallet works without it.</p>
+          <button class="primary-btn" type="button" id="unlock-check" onclick="checkUnlockCode()">Check my code</button>
+          <p class="unlock-message" id="unlock-message" role="status" aria-live="polite"></p>
+        </div>
+        <div id="unlock-buy-wrap" hidden>
+          <p class="buy-prompt" id="unlock-buy-prompt">No code yet?</p>
+          <a class="secondary-btn" id="unlock-buy" href="#" target="_blank" rel="noopener">Buy Visit Wallet</a>
+          <p class="buy-help" id="unlock-buy-help">Opens checkout in a new tab. Your code arrives by email. Come back here and type it in the box above.</p>
+        </div>
+      </div>
+      <p class="plain-help" id="unlock-privacy-help">Only the code you type is sent to Gumroad, our checkout company, to check it. Your records never leave this device.</p>
+    </div>
+  </div>
+
+  <!-- WELCOME (first-time only) -->
+  <div id="welcome" class="screen">
+    <div class="pad">
+      <div class="header">
+        <h1>The page you hand the doctor.</h1>
+        <p>Visit Wallet</p>
+      </div>
+      <div class="mr-card welcome-how">
+        <h3 class="how-title">How this works</h3>
+        <ol class="how-list">
+          <li>Set up once — say who you are.</li>
+          <li>Keep the Master Record current.</li>
+          <li>At the clinic, hand them the Doctor Packet.</li>
+          <li>Before you travel or switch to a new phone, tap Save a copy. If your phone is lost or broken, your records are still safe.</li>
+        </ol>
+      </div>
+      <button class="primary-btn" type="button" onclick="startMyRecord()">Start my record</button>
+      <button class="secondary-btn" type="button" onclick="startExample()">See an example</button>
+      <p class="welcome-bought" id="welcome-code-wrap" hidden><button type="button" class="link-btn" id="welcome-bought" onclick="openUnlock()">I have a code</button></p>
+      <p class="footer-note" style="margin-top:28px">
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- SETUP: WHO -->
+  <div id="setup-who" class="screen">
+    <div class="pad">
+      <button class="back" type="button" onclick="backFromSetupWho()">← Back</button>
+      <div class="header">
+        <h2>Who is setting this up?</h2>
+        <p>Choose one to continue</p>
+      </div>
+      <button class="choice" type="button" onclick="startSetup('patient')">
+        I am the patient
+        <small>You will be the Owner of this record</small>
+      </button>
+      <button class="choice" type="button" onclick="startSetup('poa')">
+        I have legal authority for the patient
+        <small>Power of attorney (POA), guardian, healthcare surrogate, etc.</small>
+      </button>
+      <button class="choice" type="button" onclick="startSetup('helper')">
+        I am helping the patient
+        <small>Family, companion, caregiver — no legal authority</small>
+      </button>
+      <p class="footer-note" style="margin-top:28px">
+        You can change access later<br />
+        Visit Wallet · Patient-controlled record<br />
+        This is not medical advice<br />
+        <a class='privacy-link' href='/about'>About</a>
+        ·
+        <a class='privacy-link' href='/privacy'>Privacy</a>
+        ·
+        <a class='privacy-link' href='/terms'>Terms</a>
+        ·
+        <a class='privacy-link' href='/refund'>Refunds</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- SETUP: FORM -->
+  <div id="setup-form" class="screen">
+    <div class="pad pad-bottom">
+      <button class="back" type="button" onclick="show('setup-who')">← Back</button>
+      <div class="header">
+        <h2 id="setup-title">Patient information</h2>
+        <p id="setup-sub">Required basics</p>
+      </div>
+
+      <div class="field">
+        <label for="s-name">Full legal name</label>
+        <input id="s-name" type="text" placeholder="Patient full name" />
+      </div>
+      <div class="field">
+        <label for="s-pref">Preferred name</label>
+        <input id="s-pref" type="text" placeholder="e.g. Maggie" />
+      </div>
+      <div class="field">
+        <label for="s-note">Nickname or note <span class="hint">(optional)</span></label>
+        <input id="s-note" type="text" maxlength="20" placeholder="e.g. Tuesdays" />
+        <p class="field-help">Helps you tell people apart when you switch. It does not go on the Doctor Packet.</p>
+      </div>
+      <div class="field">
+        <label for="s-dob">Date of birth</label>
+        <input id="s-dob" type="date" />
+      </div>
+      <div class="field">
+        <label for="s-phone">Best phone number</label>
+        <input id="s-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+      </div>
+      <div class="field">
+        <label for="s-address">Address</label>
+        <input id="s-address" type="text" placeholder="Street, city, state" />
+      </div>
+
+      <div id="setup-actor" style="display:none">
+        <div class="field" style="margin-top:8px">
+          <label id="s-actor-label">Your name</label>
+          <input id="s-actor" type="text" />
+        </div>
+        <div class="field">
+          <label for="s-actor-phone">Your phone</label>
+          <input id="s-actor-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+        </div>
+        <div class="field">
+          <label for="s-rel" id="s-rel-label">Relationship</label>
+          <input id="s-rel" type="text" placeholder="e.g. daughter, Durable POA" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="s-ec">Emergency contact name</label>
+        <input id="s-ec" type="text" placeholder="Name" />
+      </div>
+      <div class="field">
+        <label for="s-ec-rel">Relationship</label>
+        <input id="s-ec-rel" type="text" placeholder="e.g. son, daughter, spouse" />
+      </div>
+      <div class="field">
+        <label for="s-ec-phone">Emergency contact phone</label>
+        <input id="s-ec-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+      </div>
+
+      <div id="setup-invite" style="display:none">
+        <div class="field">
+          <label>Invite the patient to also have access?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="invite" value="yes" /> Yes, later</label>
+            <label><input type="radio" name="invite" value="no" checked /> Not now</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="show('setup-who')">Cancel</button>
+      <button class="btn-primary" type="button" onclick="continueSetup()">Continue</button>
+    </div>
+  </div>
+
+  <!-- SETUP: QUICK START -->
+  <div id="setup-quick" class="screen">
+    <div class="pad pad-bottom">
+      <div class="header">
+        <h2>Quick start</h2>
+        <p>You can skip any of these and add later</p>
+      </div>
+      <div class="field">
+        <label for="s-ins">Insurance <span class="hint">(optional)</span></label>
+        <input id="s-ins" type="text" placeholder="e.g. Medicare + BCBS" />
+      </div>
+      <div class="field">
+        <label for="s-ins-id">Insurance ID <span class="hint">(optional)</span></label>
+        <input id="s-ins-id" type="text" placeholder="Member ID" />
+      </div>
+      <div class="field">
+        <label for="s-pharm">Pharmacy <span class="hint">(optional)</span></label>
+        <input id="s-pharm" type="text" placeholder="e.g. CVS Pharmacy" />
+      </div>
+      <div class="field">
+        <label for="s-pharm-phone">Pharmacy phone <span class="hint">(optional)</span></label>
+        <input id="s-pharm-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+      </div>
+      <div class="field">
+        <label for="s-allergies">Allergies</label>
+        <input id="s-allergies" type="text" placeholder="e.g. Penicillin (rash)" />
+      </div>
+      <div class="field">
+        <label>Current medicines</label>
+        <p class="patient-meta" style="margin-bottom:10px">Add one at a time: name, dose, how often</p>
+        <button class="secondary-btn" type="button" onclick="openMeds('setup')" style="margin-bottom:0">Add medicines</button>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="finishSetup(true)">Skip for now</button>
+      <button class="btn-primary" type="button" onclick="finishSetup(false)">Finish setup</button>
+    </div>
+  </div>
+
+  <!-- MEDS ENTRY (setup + master) -->
+  <div id="meds-edit" class="screen">
+    <div class="pad pad-bottom">
+      <button class="back" type="button" onclick="backFromMeds()">← Back</button>
+      <div class="header">
+        <h2>Medicines</h2>
+        <p>Name, dose, and how often — one at a time</p>
+      </div>
+
+      <div class="mr-card" style="margin-bottom:18px">
+        <div class="section-title" style="margin-bottom:8px">On the list</div>
+        <ul id="meds-working-list">
+          <li class="patient-meta" style="padding-left:0">No medicines yet</li>
+        </ul>
+      </div>
+
+      <div class="field">
+        <label for="m-name">Medicine name</label>
+        <input id="m-name" type="text" placeholder="e.g. Lisinopril" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="m-dose">Dose</label>
+        <input id="m-dose" type="text" placeholder="e.g. 10 mg" />
+      </div>
+      <div class="field">
+        <label>How often</label>
+        <div class="freq-grid" id="m-freq-grid">
+          <label><input type="radio" name="m-freq" value="Daily" onchange="syncFreqUI()" /> Daily</label>
+          <label><input type="radio" name="m-freq" value="2x/day" onchange="syncFreqUI()" /> 2x/day</label>
+          <label><input type="radio" name="m-freq" value="3x/day" onchange="syncFreqUI()" /> 3x/day</label>
+          <label><input type="radio" name="m-freq" value="At bedtime" onchange="syncFreqUI()" /> At bedtime</label>
+          <label><input type="radio" name="m-freq" value="As needed" onchange="syncFreqUI()" /> As needed</label>
+          <label><input type="radio" name="m-freq" value="Other" onchange="syncFreqUI()" /> Other</label>
+        </div>
+      </div>
+      <div class="field" id="m-freq-other-wrap" hidden>
+        <label for="m-freq-other">How often (other)</label>
+        <input id="m-freq-other" type="text" placeholder="e.g. weekly, every other day" />
+      </div>
+      <button class="secondary-btn" type="button" onclick="addMedRow()">Add this medicine</button>
+      <button class="clear-btn" type="button" onclick="clearMedForm()">Clear</button>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="backFromMeds()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="doneMeds()">Done</button>
+    </div>
+  </div>
+
+
+  <!-- PATIENT EDIT -->
+  <div id="patient-edit" class="screen">
+    <div class="pad pad-bottom">
+      <button class="back" type="button" onclick="cancelPatientEdit()">← Back</button>
+      <div class="header">
+        <h2>Patient</h2>
+        <p>You can skip any field</p>
+      </div>
+      <div class="field">
+        <label for="pe-name">Full legal name</label>
+        <input id="pe-name" type="text" placeholder="Patient full name" />
+      </div>
+      <div class="field">
+        <label for="pe-pref">Preferred name</label>
+        <input id="pe-pref" type="text" placeholder="e.g. Maggie" />
+      </div>
+      <div class="field">
+        <label for="pe-note">Nickname or note <span class="hint">(optional)</span></label>
+        <input id="pe-note" type="text" maxlength="20" placeholder="e.g. Tuesdays" />
+        <p class="field-help">Helps you tell people apart when you switch. It does not go on the Doctor Packet.</p>
+      </div>
+      <div class="field">
+        <label for="pe-dob">Date of birth</label>
+        <input id="pe-dob" type="text" placeholder="MM/DD/YYYY" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label for="pe-address">Address</label>
+        <input id="pe-address" type="text" placeholder="Street, city, state" />
+      </div>
+      <div class="field">
+        <label for="pe-phone">Best phone number</label>
+        <input id="pe-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+      </div>
+      <div class="field">
+        <label for="pe-ec-name">Emergency contact name</label>
+        <input id="pe-ec-name" type="text" placeholder="Name" />
+      </div>
+      <div class="field">
+        <label for="pe-ec-rel">Relationship</label>
+        <input id="pe-ec-rel" type="text" placeholder="e.g. son, daughter, spouse" />
+      </div>
+      <div class="field">
+        <label for="pe-ec-phone">Emergency contact phone</label>
+        <input id="pe-ec-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="cancelPatientEdit()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="donePatientEdit()">Done</button>
+    </div>
+  </div>
+
+  <!-- INSURANCE EDIT -->
+  <div id="insurance-edit" class="screen">
+    <div class="pad pad-bottom">
+      <button class="back" type="button" onclick="cancelInsuranceEdit()">← Back</button>
+      <div class="header">
+        <h2>Insurance</h2>
+        <p>Primary and secondary — skip any field</p>
+      </div>
+
+      <div class="mr-card" style="margin-bottom:18px">
+        <div class="section-title" style="margin-bottom:12px">Primary</div>
+        <div class="field">
+          <label for="ie-p-plan">Plan name</label>
+          <input id="ie-p-plan" type="text" placeholder="e.g. Medicare" />
+        </div>
+        <div class="field">
+          <label for="ie-p-id">Member ID</label>
+          <input id="ie-p-id" type="text" placeholder="ID" />
+        </div>
+        <div class="field">
+          <label for="ie-p-group">Group</label>
+          <input id="ie-p-group" type="text" placeholder="Group number" />
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="ie-p-phone">Phone</label>
+          <input id="ie-p-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+        </div>
+      </div>
+
+      <div class="mr-card">
+        <div class="section-title" style="margin-bottom:12px">Secondary</div>
+        <div class="field">
+          <label for="ie-s-plan">Plan name</label>
+          <input id="ie-s-plan" type="text" placeholder="e.g. BCBS" />
+        </div>
+        <div class="field">
+          <label for="ie-s-id">Member ID</label>
+          <input id="ie-s-id" type="text" placeholder="ID" />
+        </div>
+        <div class="field">
+          <label for="ie-s-group">Group</label>
+          <input id="ie-s-group" type="text" placeholder="Group number" />
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="ie-s-phone">Phone</label>
+          <input id="ie-s-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="cancelInsuranceEdit()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="doneInsuranceEdit()">Done</button>
+    </div>
+  </div>
+
+  <!-- PHARMACY EDIT -->
+  <div id="pharmacy-edit" class="screen">
+    <div class="pad pad-bottom">
+      <button class="back" type="button" onclick="cancelPharmacyEdit()">← Back</button>
+      <div class="header">
+        <h2>Pharmacy</h2>
+        <p>Name and phone — you can add more than one</p>
+      </div>
+
+      <div class="mr-card" style="margin-bottom:18px">
+        <div class="section-title" style="margin-bottom:8px">On the list</div>
+        <ul id="pharmacy-working-list" class="working-list">
+          <li class="patient-meta" style="padding-left:0">No pharmacies yet</li>
+        </ul>
+      </div>
+
+      <div class="field">
+        <label for="ph-name">Pharmacy name</label>
+        <input id="ph-name" type="text" placeholder="e.g. CVS Pharmacy" />
+      </div>
+      <div class="field">
+        <label for="ph-phone">Phone</label>
+        <input id="ph-phone" type="tel" placeholder="(xxx) xxx-xxxx" />
+      </div>
+      <button class="secondary-btn" type="button" onclick="addPharmacyRow()">Add this pharmacy</button>
+      <button class="clear-btn" type="button" onclick="clearPharmacyForm()">Clear</button>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="cancelPharmacyEdit()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="donePharmacyEdit()">Done</button>
+    </div>
+  </div>
+
+  <!-- LIST EDIT (allergies, problems, pastConditions, open items, specialists, labs, shots, imaging, visits) -->
+  <div id="list-edit" class="screen">
+    <div class="pad pad-bottom">
+      <button class="back" type="button" onclick="cancelListEdit()">← Back</button>
+      <div class="header">
+        <h2 id="list-edit-title">Edit list</h2>
+        <p id="list-edit-sub">Add one line at a time</p>
+      </div>
+
+      <div class="mr-card" id="list-edit-card" style="margin-bottom:18px">
+        <div class="section-title" style="margin-bottom:8px">On the list</div>
+        <ul id="list-edit-working" class="working-list">
+          <li class="patient-meta" style="padding-left:0">Nothing listed yet</li>
+        </ul>
+      </div>
+
+      <div class="field">
+        <label for="list-edit-input" id="list-edit-input-label">New item</label>
+        <input id="list-edit-input" type="text" placeholder="" />
+      </div>
+      <div id="list-edit-shot-extra" hidden>
+        <div class="field">
+          <label for="list-edit-date">When (optional)</label>
+          <input id="list-edit-date" type="text" placeholder="e.g. August 2026, or 2019, or not sure" />
+        </div>
+        <div class="field">
+          <label for="list-edit-note">Note (optional)</label>
+          <input id="list-edit-note" type="text" placeholder="e.g. Given at the pharmacy" />
+        </div>
+      </div>
+      <button class="secondary-btn" type="button" onclick="addListEditRow()">Add to list</button>
+      <button class="clear-btn" type="button" onclick="clearListEditForm()">Clear</button>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" onclick="cancelListEdit()">Cancel</button>
+      <button class="btn-primary" type="button" onclick="doneListEdit()">Done</button>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div id="qr-modal" class="modal-overlay" onclick="if(event.target===this) closeQR()">
+    <div class="modal">
+      <h3>Scan for Doctor Packet</h3>
+      <p class="modal-sub" id="qr-sub">Visit Wallet</p>
+      <div class="qr-frame">
+        <img id="qr-img" alt="QR code for Visit Wallet Doctor Packet" width="200" height="200" />
+      </div>
+      <p class="modal-note">
+        Front desk can scan with a phone camera.<br />
+        If scan isn’t available, show this packet on screen or use PDF.
+      </p>
+      <button class="primary-btn" type="button" onclick="closeQR()">Done</button>
+    </div>
+  </div>
+
+  <!-- FILE LIGHTBOX -->
+  <div id="file-modal" class="modal-overlay" onclick="if(event.target===this) closeFileModal()">
+    <div class="modal modal-wide">
+      <h3 id="file-modal-title">Photo</h3>
+      <div class="file-lightbox">
+        <img id="file-modal-img" alt="Attached photo" />
+      </div>
+      <button class="primary-btn" type="button" onclick="closeFileModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- ERASE WARNING (Start over) -->
+  <div id="erase-modal" class="erase-modal" hidden>
+    <div class="erase-modal-backdrop" onclick="closeEraseModal()"></div>
+    <div class="erase-modal-box" role="alertdialog" aria-modal="true"
+         aria-labelledby="erase-modal-title" aria-describedby="erase-modal-body">
+      <div class="erase-modal-icon" aria-hidden="true">&#9888;</div>
+      <h2 id="erase-modal-title" class="erase-modal-title">Erase this record?</h2>
+      <div id="erase-modal-body" class="erase-modal-body">
+        <p id="erase-modal-text"></p>
+        <p id="erase-modal-tip" class="erase-modal-tip"></p>
+      </div>
+      <div class="erase-modal-actions">
+        <button id="erase-modal-keep" class="erase-keep-btn" type="button" onclick="closeEraseModal()">Keep this record</button>
+        <button id="erase-modal-erase" class="erase-danger-btn" type="button" onclick="confirmEraseModal()">Yes, erase this record</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="store.js"></script>
+  <script src="unlock.js"></script>
+  <script src="app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20e9c52db41b4e6bafade2a7c933db26"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
