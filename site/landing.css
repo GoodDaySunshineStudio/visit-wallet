@@ -1,9 +1,8 @@
 /* Visit Wallet welcome page. Same fonts and blues as the app (app/styles.css).
    Background: the soft buttery yellow from Nancy's explainer video, sampled from the
-   title frame (0:10) of Visit-Wallet-explainer-FINAL.mp4; the glow is that frame's top-left light. */
+   title frame (0:10) of Visit-Wallet-explainer-FINAL.mp4. */
 :root {
   --bg: #F8ECCD;
-  --glow: #F7E3A9;
   --card-border: #E6D4A6;
   --warm-line: #6B5E3C;
   --text: #1F2933;
@@ -20,8 +19,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg);
-  background-image: radial-gradient(ellipse 70% 45% at 0% 0%, var(--glow) 0%, rgba(247, 227, 169, 0) 100%);
-  background-repeat: no-repeat;
   color: var(--text);
   min-height: 100vh;
   font-size: 1.1875rem;

@@ -1,4 +1,5 @@
-var CACHE = 'visit-wallet-mvp1-v42';
+var CACHE = 'visit-wallet-mvp1-v43';
+// v43: remove the top-left yellow glow from the homepage. Same network-first rules as v42.
 // v42 (draft): same network-first rules as v41, plus ?welcome=1 stays on the homepage.
 // Pages, styles and scripts come from the internet first (the saved copy is
 // only for offline or very slow internet), so a new version shows up right away instead of an old saved page.
