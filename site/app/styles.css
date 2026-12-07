@@ -1,11 +1,11 @@
 :root {
-  --bg: #F8F7F4;
+  --bg: #F8ECCD; /* welcome-page cream; draft only */
   --text: #1F2933;
   --primary: #3D5A6C;
   --primary-dark: #2F4756;
   --border: #D9D5CE;
   --card: #FFFFFF;
-  --muted: #4B5563;
+  --muted: #374151; /* was #4B5563; darkened for older-eye contrast on cream */
   --open-bg: #EDE6DC;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -80,7 +80,7 @@ body {
 
 .secondary-btn {
   background: var(--card); color: var(--text);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #857A6A;
   padding: 18px 20px; font-size: 1.1rem; margin-bottom: 12px;
 }
 .home-bottom {
@@ -103,7 +103,7 @@ body {
   text-align: center;
   background: transparent;
   color: var(--muted);
-  border: 1px solid var(--border);
+  border: 1.5px solid #857A6A;
   border-radius: 10px;
   padding: 10px 8px;
   font-size: 0.85rem;
@@ -141,6 +141,9 @@ body {
   margin-top: 40px; text-align: center; font-size: 0.95rem;
   color: var(--muted); line-height: 1.5;
 }
+#packet.screen,
+#packet.screen.active { background: #fff; }
+#packet .action-bar { background: #fff; }
 .packet-wrap {
   padding: 16px 16px 120px;
   max-width: 480px;
@@ -198,7 +201,14 @@ ul li::before { content: "•"; position: absolute; left: 0; color: var(--primar
   padding: 16px 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
 }
 .btn-primary { background: var(--primary); color: #fff; }
-.btn-secondary { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+.btn-secondary { background: #fff; color: var(--text); border: 1.5px solid #857A6A; }
+/* Override .action-bar button { border: none } so Cancel / Share / PDF keep a visible edge. */
+.action-bar .btn-secondary {
+  background: #fff;
+  border: 1.5px solid #857A6A;
+  border-radius: 12px;
+  padding: 16px 8px;
+}
 .toast {
   display: none; position: fixed; bottom: 96px; left: 16px; right: 16px;
   background: var(--text); color: #fff; text-align: center;
@@ -211,13 +221,17 @@ ul li::before { content: "•"; position: absolute; left: 0; color: var(--primar
 }
 .field .hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
 .field .field-help { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
-.field input, .field textarea {
-  width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+.field input, .field textarea, .field select {
+  width: 100%; border: 1.5px solid #857A6A; border-radius: 12px;
   padding: 14px 14px; font-size: 1.05rem; font-family: inherit;
   background: var(--card); color: var(--text);
 }
+input::placeholder, textarea::placeholder {
+  color: #6B6355;
+  opacity: 1;
+}
 .field textarea { min-height: 88px; resize: vertical; }
-.field input:focus, .field textarea:focus {
+.field input:focus, .field textarea:focus, .field select:focus {
   outline: none; border-color: var(--primary);
 }
 .attach-btn {
