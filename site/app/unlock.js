@@ -12,9 +12,9 @@
     // The product's public checkout link, like https://yourname.gumroad.com/l/yourproduct.
     // Leave as REPLACE_ME until Maria pastes the real link.
     BUY_URL: 'REPLACE_ME',
-    // Words after "Price:". Change this (and PRICE_NOW) to '$19' on January 1, 2027.
-    PRICE_TEXT: '$14 through December 31, then $19',
-    // Today's price. Change to '$19' on January 1, 2027.
+    // Words after "Price:". Change this (and PRICE_NOW) to '$19' on February 1, 2027.
+    PRICE_TEXT: '$14 through January 31, 2027, then $19',
+    // Today's price. Change to '$19' on February 1, 2027.
     PRICE_NOW: '$14',
     TRIAL_DAYS: 7,
     CONTACT: 'hello@visit-wallet.com',
@@ -101,7 +101,7 @@
 
   function canEdit() { return status().state !== 'ended'; }
 
-  /** One-time price sentence. After Dec 31, set PRICE_TEXT to '$19'. */
+  /** One-time price sentence. After January 31, 2027, set PRICE_TEXT to '$19'. */
   function pricePitch() {
     return 'One payment, as many people as you need. No extra charge per person. Price: ' + CONFIG.PRICE_TEXT + ', paid once. No monthly fees.';
   }

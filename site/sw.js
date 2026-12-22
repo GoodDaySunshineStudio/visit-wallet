@@ -1,4 +1,4 @@
-var CACHE = 'visit-wallet-mvp1-v44';
+var CACHE = 'visit-wallet-mvp1-v45';
 // v44: cream app background with stronger control borders. Same network-first rules as v43.
 // v43: remove the top-left yellow glow from the homepage. Same network-first rules as v42.
 // v42 (draft): same network-first rules as v41, plus ?welcome=1 stays on the homepage.
