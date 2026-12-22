@@ -1,4 +1,6 @@
-var CACHE = 'visit-wallet-mvp1-v45';
+var CACHE = 'visit-wallet-mvp1-v46';
+// v46 (draft): v4 explainer video, English captions file (off by default), and "Have you ever sat" transcript opening.
+//          Also v46 (draft): Gumroad buy link and Product ID wired in, store opened 2026-12-22.
 // v44: cream app background with stronger control borders. Same network-first rules as v43.
 // v43: remove the top-left yellow glow from the homepage. Same network-first rules as v42.
 // v42 (draft): same network-first rules as v41, plus ?welcome=1 stays on the homepage.

@@ -8,10 +8,11 @@
     // Product ID from the License key block on the Gumroad Content tab.
     // New products (after Jan 9, 2023) must use this, not the short web-address name.
     // Leave as REPLACE_ME until Maria pastes the real value; Buy and the code box stay hidden.
-    GUMROAD_PRODUCT_ID: 'REPLACE_ME',
+    // Real Product ID pasted December 22, 2026 (draft, not live yet).
+    GUMROAD_PRODUCT_ID: '4dIA9N8eJ1RbauufhPKlyw==',
     // The product's public checkout link, like https://yourname.gumroad.com/l/yourproduct.
     // Leave as REPLACE_ME until Maria pastes the real link.
-    BUY_URL: 'REPLACE_ME',
+    BUY_URL: 'https://gooddaysunshine.gumroad.com/l/visit-wallet',
     // Words after "Price:". Change this (and PRICE_NOW) to '$19' on February 1, 2027.
     PRICE_TEXT: '$14 through January 31, 2027, then $19',
     // Today's price. Change to '$19' on February 1, 2027.
@@ -19,7 +20,7 @@
     TRIAL_DAYS: 7,
     CONTACT: 'hello@visit-wallet.com',
     // Date the Gumroad store opened, like '2026-12-05'. Paste it when you paste the product ID and buy link.
-    STORE_OPENED: ''
+    STORE_OPENED: '2026-12-22'
   };
   /* ========================================================== */
 
