@@ -1,4 +1,5 @@
-var CACHE = 'visit-wallet-mvp1-v47';
+var CACHE = 'visit-wallet-mvp1-v48';
+// v48 (draft): home-screen trial and trial-ended line link now says "Buy or enter code" instead of "I have a code".
 // v47 (draft): welcome page "Already bought? Enter your code" link to /app/#unlock, shown once unlocking works.
 //          Also v47 (draft): backup reminders now mention saving a copy before clearing browser cookies and other site data, or switching devices.
 // v46 (draft): v4 explainer video, English captions file (off by default), and "Have you ever sat" transcript opening.

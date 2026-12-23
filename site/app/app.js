@@ -171,10 +171,10 @@ function renderAccessLine() {
   var linkLabel = '';
   if (st.state === 'trial') {
     text = st.daysLeft <= 1 ? 'Free trial: last day' : 'Free trial: ' + st.daysLeft + ' days left';
-    linkLabel = 'I have a code';
+    linkLabel = 'Buy or enter code';
   } else if (st.state === 'ended') {
     text = 'Free trial ended \u00b7 Your records are safe';
-    linkLabel = 'I have a code';
+    linkLabel = 'Buy or enter code';
   } else if (st.state === 'founding') {
     text = 'Founding user \u00b7 free for life. Thank you!';
   }
