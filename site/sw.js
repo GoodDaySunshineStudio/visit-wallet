@@ -1,4 +1,6 @@
-var CACHE = 'visit-wallet-mvp1-v46';
+var CACHE = 'visit-wallet-mvp1-v47';
+// v47 (draft): welcome page "Already bought? Enter your code" link to /app/#unlock, shown once unlocking works.
+//          Also v47 (draft): backup reminders now mention saving a copy before clearing browser cookies and other site data, or switching devices.
 // v46 (draft): v4 explainer video, English captions file (off by default), and "Have you ever sat" transcript opening.
 //          Also v46 (draft): Gumroad buy link and Product ID wired in, store opened 2026-12-22.
 // v44: cream app background with stronger control borders. Same network-first rules as v43.

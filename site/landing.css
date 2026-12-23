@@ -65,6 +65,14 @@ h1 {
 .btn-secondary { background: var(--card); color: var(--primary-dark); border: 2px solid var(--primary); margin-top: 14px; }
 .buy-note { color: var(--text); font-size: 1.125rem; margin-top: 14px; text-align: center; }
 .btn-bottom { margin-top: 22px; }
+/* "Already bought? Enter your code": a calm link under the hero buttons, easy to tap (at least 48px tall). */
+.have-code { margin-top: 12px; text-align: center; }
+.have-code-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 14px;
+  color: var(--primary-dark); font-weight: 650; font-size: 1.1875rem;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
 
 .block {
   background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;

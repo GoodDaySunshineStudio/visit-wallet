@@ -77,6 +77,7 @@
         <a class="btn btn-primary" id="try-btn" href="/app/">Try it free</a>
         <p class="buy-note" id="buy-note">Buying opens soon. You can start the free trial today.</p>
         <a class="btn btn-secondary" id="buy-live" href="#" target="_blank" rel="noopener" hidden>Buy</a>
+        <p class="have-code" id="have-code-wrap" hidden><a class="have-code-link" id="have-code-live" href="/app/#unlock">Already bought? Enter your code</a></p>
       </div>
     </section>
 
@@ -193,6 +194,9 @@
         note.parentNode.insertBefore(live, note); // Buy button first, then its short note
         note.textContent = 'Opens checkout in a new tab. Your unlock code arrives by email.';
       }
+      // Once unlocking works (Gumroad set up), show "Already bought? Enter your code" under the buttons.
+      var codeWrap = document.getElementById('have-code-wrap');
+      if (codeWrap && window.VisitWalletAccess && VisitWalletAccess.unlockAvailable()) codeWrap.hidden = false;
     })();
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
